@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>직장인 3종 무료 계산기 | 2027 연말정산·반차·퇴직금</title>
+<meta name="description" content="연금저축·IRP 세액공제, 2026년 12월 10일 시행 4시간 반차 퇴근시간, 퇴직금을 가입 없이 바로 계산하세요. 직장인을 위한 무료 계산기 3종.">
+<meta name="theme-color" content="#2563eb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="직장인 3종 무료 계산기 | 2027 연말정산·반차·퇴직금">
+<meta property="og:description" content="연금저축 세액공제 · 4시간 반차 퇴근시간 · 퇴직금 — 숫자만 넣으면 30초에 끝나는 무료 계산기.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-size='34' font-family='-apple-system,sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3E%3D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#calculators">계산기로 바로 가기</a>
+
+<header class="site-head">
+  <a class="brand" href="./" aria-label="직장인 3종 무료 계산기 홈">
+    <span class="brand-mark" aria-hidden="true">=</span>
+    <span class="brand-text">직장인 계산기</span>
+  </a>
+  <nav class="head-nav" aria-label="관련 링크">
+    <a class="chip chip-strong" href="https://kmong.com/gig/870614" target="_blank" rel="noopener">실무 템플릿</a>
+    <a class="chip" href="https://blog.naver.com/dailyhg" target="_blank" rel="noopener">블로그</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">가입 없이 바로 · 무료</p>
+    <h1>직장인 <span class="hl">3종</span> 무료 계산기</h1>
+    <p class="lede">
+      연말정산 연금저축·IRP 세액공제, 12월 10일부터 달라지는 <strong>4시간 반차 퇴근시간</strong>,
+      그리고 퇴직금까지. 숫자만 넣으면 30초에 끝납니다.
+    </p>
+  </section>
+
+  <section id="calculators" class="calculators" aria-label="계산기">
+    <div class="tabs" role="tablist" aria-label="계산기 선택">
+      <button class="tab is-active" role="tab" id="tab-pension" aria-controls="panel-pension" aria-selected="true" data-panel="pension">
+        <span class="tab-num">1</span> 연금저축·IRP 세액공제
+      </button>
+      <button class="tab" role="tab" id="tab-halfday" aria-controls="panel-halfday" aria-selected="false" tabindex="-1" data-panel="halfday">
+        <span class="tab-num">2</span> 4시간 반차 퇴근시간
+      </button>
+      <button class="tab" role="tab" id="tab-severance" aria-controls="panel-severance" aria-selected="false" tabindex="-1" data-panel="severance">
+        <span class="tab-num">3</span> 퇴직금
+      </button>
+    </div>
+
+    <!-- 1. 연금저축 · IRP 세액공제 -->
+    <section class="panel is-active" id="panel-pension" role="tabpanel" aria-labelledby="tab-pension">
+      <div class="grid">
+        <form class="card" id="form-pension" autocomplete="off" novalidate>
+          <h2 class="card-title">올해 납입액을 넣어 주세요</h2>
+          <p class="card-sub">연말정산 때 돌려받는 세금이 얼마인지 바로 계산합니다.</p>
+
+          <div class="field">
+            <label for="p-salary">총급여 <span class="tag-inline">연 · 세전</span></label>
+            <div class="input-wrap">
+              <input id="p-salary" name="totalSalary" type="text" inputmode="numeric" value="50,000,000" aria-describedby="p-salary-hint">
+              <span class="suffix">원</span>
+            </div>
+            <p class="hint" id="p-salary-hint">5,500만원 이하면 16.5%, 넘으면 13.2%가 적용됩니다.</p>
+          </div>
+
+          <div class="field">
+            <label for="p-savings">연금저축 납입액 <span class="tag-inline">연 · 최대 600만원</span></label>
+            <div class="input-wrap">
+              <input id="p-savings" name="savings" type="text" inputmode="numeric" value="6,000,000">
+              <span class="suffix">원</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="p-irp">IRP 추가 납입액 <span class="tag-inline">연 · 합산 900만원까지</span></label>
+            <div class="input-wrap">
+              <input id="p-irp" name="irp" type="text" inputmode="numeric" value="3,000,000">
+              <span class="suffix">원</span>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-ghost" data-preset="pension-max">한도 가득 채우기</button>
+            <button type="button" class="btn-ghost" data-preset="pension-clear">비우기</button>
+          </div>
+          <p class="example-note">예시 값이 들어 있습니다. 본인 숫자로 바꿔 보세요.</p>
+        </form>
+
+        <div class="card result-card" id="result-pension" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 2. 4시간 반차 퇴근시간 -->
+    <section class="panel" id="panel-halfday" role="tabpanel" aria-labelledby="tab-halfday" hidden>
+      <div class="grid">
+        <form class="card" id="form-halfday" autocomplete="off">
+          <h2 class="card-title">출근 시각만 넣으면 끝</h2>
+          <p class="card-sub">2026년 12월 10일 시행 근로기준법 개정으로, 4시간 근무 시 휴게시간을 쓰지 않겠다고 <strong>명시적으로 요청</strong>할 수 있게 됩니다.</p>
+
+          <div class="field">
+            <label for="h-start">오늘 출근 시각</label>
+            <div class="input-wrap">
+              <input id="h-start" name="startTime" type="time" value="09:00" step="60">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="h-break">기존 휴게시간 <span class="tag-inline">4시간 근무 기준</span></label>
+            <div class="input-wrap">
+              <input id="h-break" name="breakMinutes" type="text" inputmode="numeric" value="30">
+              <span class="suffix">분</span>
+            </div>
+            <p class="hint">사내 규정이 다르면 실제 휴게시간으로 바꿔 보세요.</p>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-ghost" data-preset="halfday-9">09:00 출근</button>
+            <button type="button" class="btn-ghost" data-preset="halfday-13">13:00 출근</button>
+          </div>
+        </form>
+
+        <div class="card result-card" id="result-halfday" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 3. 퇴직금 -->
+    <section class="panel" id="panel-severance" role="tabpanel" aria-labelledby="tab-severance" hidden>
+      <div class="grid">
+        <form class="card" id="form-severance" autocomplete="off" novalidate>
+          <h2 class="card-title">퇴직금, 얼마나 될까요</h2>
+          <p class="card-sub">1일 평균임금 × 30일 × (재직일수 ÷ 365)로 계산합니다.</p>
+
+          <div class="field-row" id="s-date-fields">
+            <div class="field">
+              <label for="s-start">입사일</label>
+              <div class="input-wrap">
+                <input id="s-start" name="startDate" type="date">
+              </div>
+            </div>
+            <div class="field">
+              <label for="s-end">퇴사일 <span class="tag-inline">예정일 가능</span></label>
+              <div class="input-wrap">
+                <input id="s-end" name="endDate" type="date">
+              </div>
+            </div>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" id="s-manual" name="manualDays">
+            <span>근속일수를 직접 입력할게요</span>
+          </label>
+
+          <div class="field" id="s-days-field" hidden>
+            <label for="s-days">총 재직일수</label>
+            <div class="input-wrap">
+              <input id="s-days" name="serviceDays" type="text" inputmode="numeric" value="1,095">
+              <span class="suffix">일</span>
+            </div>
+            <p class="hint">직접 입력 시 3개월 임금 총액은 91일로 나눕니다.</p>
+          </div>
+
+          <div class="field">
+            <label for="s-salary">월 평균 세전 급여 <span class="tag-inline">기본급 + 고정수당</span></label>
+            <div class="input-wrap">
+              <input id="s-salary" name="monthlySalary" type="text" inputmode="numeric" value="3,500,000">
+              <span class="suffix">원</span>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="s-bonus">연간 상여금 <span class="tag-inline">선택</span></label>
+              <div class="input-wrap">
+                <input id="s-bonus" name="annualBonus" type="text" inputmode="numeric" value="0">
+                <span class="suffix">원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="s-leave">연간 연차수당 <span class="tag-inline">선택</span></label>
+              <div class="input-wrap">
+                <input id="s-leave" name="annualLeavePay" type="text" inputmode="numeric" value="0">
+                <span class="suffix">원</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="example-note">예시 날짜·급여가 들어 있습니다. 본인 값으로 바꿔 보세요.</p>
+        </form>
+
+        <div class="card result-card" id="result-severance" aria-live="polite"></div>
+      </div>
+    </section>
+  </section>
+
+  <section class="cta-band" aria-label="실무 템플릿 안내">
+    <div class="cta-copy">
+      <h2>계산은 여기서, 서류는 템플릿으로</h2>
+      <p>연말정산·총무·인사 실무에 바로 쓰는 엑셀 템플릿과 체크리스트를 푸른오피스에서 정리했습니다.</p>
+    </div>
+    <div class="cta-buttons">
+      <a class="btn btn-primary" href="https://kmong.com/gig/870614" target="_blank" rel="noopener">크몽 실무 템플릿 패키지 <span class="btn-sub">@푸른오피스</span></a>
+      <a class="btn btn-secondary" href="https://blog.naver.com/dailyhg" target="_blank" rel="noopener">블로그에서 계산 예시 보기</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p class="disclaimer">
+    본 계산기는 참고용 간이 계산기이며 실제 세액·급여는 국세청 및 회사 규정에 따라 달라질 수 있습니다.
+  </p>
+  <p class="foot-meta">
+    <a href="https://kmong.com/gig/870614" target="_blank" rel="noopener">크몽 실무 템플릿</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://blog.naver.com/dailyhg" target="_blank" rel="noopener">블로그</a>
+  </p>
+</footer>
+
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

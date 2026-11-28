@@ -1,0 +1,11 @@
+{
+  "name": "work-calc-kr",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "직장인 3종 무료 계산기 — 연말정산 연금저축·IRP 세액공제, 4시간 반차 퇴근시간, 퇴직금",
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "license": "MIT"
+}
