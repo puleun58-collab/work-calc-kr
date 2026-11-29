@@ -5,7 +5,7 @@
 
 - **라이브**: https://puleun58-collab.github.io/work-calc-kr/
 - **실무 템플릿**: [크몽 실무 템플릿 패키지 (@푸른오피스)](https://kmong.com/gig/870614)
-- **블로그**: [계산 예시와 실무 정리](https://blog.naver.com/dailyhg)
+- **블로그**: [하루.zip](https://blog.naver.com/dailyhg)
 
 ## 계산기 3종
 
