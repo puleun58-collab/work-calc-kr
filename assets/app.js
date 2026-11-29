@@ -104,6 +104,61 @@ function rowsHtml(rows) {
     .join("")}</dl>`;
 }
 
+function escapeAttr(text) {
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function shareButtonHtml(text) {
+  return `<div class="share-row"><button type="button" class="btn-share" data-share-text="${escapeAttr(
+    text
+  )}">결과 + 링크 복사하기</button></div>`;
+}
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // fallback below
+    }
+  }
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.top = "-9999px";
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try {
+    ok = document.execCommand("copy");
+  } catch {
+    ok = false;
+  }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+document.addEventListener("click", async (event) => {
+  const btn = event.target.closest("[data-share-text]");
+  if (!btn) return;
+  const ok = await copyText(btn.dataset.shareText || "");
+  if (!ok) return;
+  const prev = btn.textContent;
+  btn.textContent = "복사됨 ✓ 카톡에 붙여넣기 하세요";
+  btn.classList.add("is-copied");
+  clearTimeout(btn._copyTimer);
+  btn._copyTimer = setTimeout(() => {
+    btn.textContent = prev;
+    btn.classList.remove("is-copied");
+  }, 2000);
+});
+
 /* ------------------------------------------------------------------ */
 /* 1. 연금저축 · IRP 세액공제                                           */
 /* ------------------------------------------------------------------ */
@@ -202,6 +257,13 @@ function renderPension() {
       { label: "지방소득세분 (10%)", value: won(r.localTax) },
       { label: "합산 한도 잔액", value: won(r.totalCapLeft), sub: "/ 900만원", sum: true },
     ])}
+    ${shareButtonHtml(
+      `[연금저축·IRP 세액공제 계산]\n총급여 ${manwon(r.totalSalary)} · 인정 납입 ${manwon(
+        r.eligibleTotal
+      )} → 예상 세액공제 ${fmtWon(r.creditTotal)}원 (${(r.rate * 100).toFixed(
+        1
+      )}%)\n직접 계산하기 → https://puleun58-collab.github.io/work-calc-kr/#pension`
+    )}
     ${notes.join("")}
   `;
 }
@@ -284,6 +346,13 @@ function renderHalfDay() {
         sum: true,
       },
     ])}
+    ${shareButtonHtml(
+      `[12월 4시간 반차 계산]\n${r.start.label} 출근 → 개정 적용 ${r.amended.text} 퇴근 (기존 ${
+        r.existing.text
+      }${
+        r.savedMinutes > 0 ? `, ${r.savedMinutes}분 단축` : ""
+      })\n직접 계산하기 → https://puleun58-collab.github.io/work-calc-kr/#halfday`
+    )}
     <div class="note note-warn">
       <strong>쓰기 전에 확인하세요</strong>
       <ul>
@@ -424,6 +493,13 @@ function renderSeverance() {
   )} 기준</p>
     </div>
     ${rowsHtml(rows)}
+    ${shareButtonHtml(
+      `[퇴직금 계산]\n재직 ${WON.format(r.serviceDays)}일 · 1일 평균임금 ${won(
+        r.dailyAverage
+      )} → 예상 퇴직금(세전) ${fmtWon(
+        r.severance
+      )}원\n직접 계산하기 → https://puleun58-collab.github.io/work-calc-kr/#severance`
+    )}
     ${
       r.annualBonus > 0 || r.annualLeavePay > 0
         ? `<div class="note">연간 상여금 ${won(r.annualBonus)} · 연간 연차수당 ${won(
