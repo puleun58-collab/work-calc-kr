@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://puleun58-collab.github.io/work-calc-kr/sitemap.xml
